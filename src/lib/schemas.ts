@@ -9,9 +9,9 @@ export class Todo extends Schema.Class<Todo>("Todo")({
   completed: Schema.Boolean,
 }) {}
 
-export class GetTodoByIdError extends Schema.Class<GetTodoByIdError>(
+export class GetTodoByIdError extends Schema.TaggedError<GetTodoByIdError>(
   "GetTodoByIdError"
-)({
+)("GetTodoByIdError", {
   kind: Schema.Literal("ParseError", "RequestError", "ResponseError"),
   cause: Schema.Unknown,
 }) {}

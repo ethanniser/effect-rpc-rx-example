@@ -18,5 +18,7 @@ const server = RpcServer.toWebHandler(TodoRpcs, {
   ),
 });
 
-export const GET = server.handler;
-export const POST = server.handler;
+type Handler = (request: Request) => Promise<Response>;
+
+export const GET: Handler = server.handler;
+export const POST: Handler = server.handler;
