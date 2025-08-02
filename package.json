@@ -9,9 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@effect-rx/rx-react": "^0.40.9",
+    "@effect/platform": "^0.90.0",
+    "@effect/platform-node": "^0.94.0",
+    "@effect/rpc": "^0.68.2",
+    "effect": "^3.17.5",
+    "next": "15.4.5",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "next": "15.4.5"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "typescript": "^5",
