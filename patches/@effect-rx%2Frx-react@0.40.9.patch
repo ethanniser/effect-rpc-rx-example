@@ -1,0 +1,42 @@
+diff --git a/dist/cjs/Hooks.js b/dist/cjs/Hooks.js
+index f0c947a92e56068d7315fe273b846d42c65aa8e8..6b30c41a6679f30277eebc8914a563e00516b3ab 100644
+--- a/dist/cjs/Hooks.js
++++ b/dist/cjs/Hooks.js
+@@ -11,6 +11,7 @@ Object.defineProperty(exports, "__esModule", {
+ exports.useRxValue = exports.useRxSuspenseSuccess = exports.useRxSuspense = exports.useRxSubscribe = exports.useRxSetPromise = exports.useRxSet = exports.useRxRefresh = exports.useRxRefPropValue = exports.useRxRefProp = exports.useRxRef = exports.useRxMount = exports.useRxInitialValues = exports.useRx = void 0;
+ var Registry = /*#__PURE__*/_interopRequireWildcard(/*#__PURE__*/require("@effect-rx/rx/Registry"));
+ var Rx = /*#__PURE__*/_interopRequireWildcard(/*#__PURE__*/require("@effect-rx/rx/Rx"));
++var Result = /*#__PURE__*/_interopRequireWildcard(/*#__PURE__*/require("@effect-rx/rx/Result"));
+ var _effect = /*#__PURE__*/require("effect");
+ var Cause = /*#__PURE__*/_interopRequireWildcard(/*#__PURE__*/require("effect/Cause"));
+ var _GlobalValue = /*#__PURE__*/require("effect/GlobalValue");
+@@ -60,7 +61,7 @@ function makeStore(registry, rx) {
+ }
+ function useStore(registry, rx) {
+   const store = makeStore(registry, rx);
+-  return React.useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot);
++  return React.useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot, () => Result.initial(true));
+ }
+ const initialValuesSet = /*#__PURE__*/(0, _GlobalValue.globalValue)("@effect-rx/rx-react/initialValuesSet", () => new WeakMap());
+ /**
+diff --git a/dist/esm/Hooks.js b/dist/esm/Hooks.js
+index b624aa194463e3506f762bb13dd8a9fe52139b9b..7c042a5bff7d823f75277040b4cdb7a70886e140 100644
+--- a/dist/esm/Hooks.js
++++ b/dist/esm/Hooks.js
+@@ -5,6 +5,7 @@
+ 
+ import * as Registry from "@effect-rx/rx/Registry";
+ import * as Rx from "@effect-rx/rx/Rx";
++import * as Result from "@effect-rx/rx/Result";
+ import { Effect } from "effect";
+ import * as Cause from "effect/Cause";
+ import { globalValue } from "effect/GlobalValue";
+@@ -34,7 +35,7 @@ function makeStore(registry, rx) {
+ }
+ function useStore(registry, rx) {
+   const store = makeStore(registry, rx);
+-  return React.useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot);
++  return React.useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot, () => Result.initial(true));
+ }
+ const initialValuesSet = /*#__PURE__*/globalValue("@effect-rx/rx-react/initialValuesSet", () => new WeakMap());
+ /**

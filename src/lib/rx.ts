@@ -6,7 +6,7 @@ import { FetchHttpClient } from "@effect/platform";
 import { Rx } from "@effect-rx/rx-react";
 
 const RpcProtocol = RpcClient.layerProtocolHttp({
-  url: "/api/rpc",
+  url: "http://localhost:3000/api/rpc",
 }).pipe(
   Layer.provideMerge(RpcSerializationLive),
   Layer.provideMerge(FetchHttpClient.layer)

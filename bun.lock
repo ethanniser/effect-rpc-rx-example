@@ -23,6 +23,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@effect-rx/rx-react@0.40.9": "patches/@effect-rx%2Frx-react@0.40.9.patch",
+  },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
 
